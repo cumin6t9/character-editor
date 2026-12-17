@@ -1,0 +1,7 @@
+Asset provenance
+
+The mannequin is procedural: capsule/sphere segments and joint markers
+generated in code (scripts/pose/mannequin.gd) with invented round-number
+proportions. No external meshes, textures, animations, or data files are
+included or required. All code in this repository is original work
+released under the MIT licence (see LICENSE).

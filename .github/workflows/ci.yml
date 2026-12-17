@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  godot-tests:
+    name: Godot import + test suite
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.7.2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Import project (fresh-clone class cache)
+        run: godot --headless --path . --import
+
+      - name: Run headless test suite
+        run: godot --headless --path . scenes/test_suite.tscn
